@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arena+ | احجز ملعبك في تونس</title><link rel="stylesheet" href="style.css"></head><body>
+<header><img src="logo.png" class="logo"><div><h1>Arena+ ارينا+</h1><p>احجز ملعبك - 24 ولاية - كل المعتمديات</p></div><div><button onclick="setRole('لاعب')">دخول كلاعب</button> <button onclick="setRole('مدير ملعب')">دخول كمدير ملعب</button></div></header>
+<main>
+<div class="steps">1 الولاية والمعتمدية | 2 الملاعب | 3 اختيار الملعب | 4 حجز الموعد | 5 تأكيد الحجز</div>
+<section class="card"><h2>1 - اختار الولاية والمعتمدية</h2><label>الولاية <select id="gov"></select></label><label>المعتمدية <select id="del"></select></label><p id="roleInfo">الدور: لاعب</p><button onclick="filterStadiums()">عرض الملاعب</button></section>
+<section class="card"><h2>2 - الملاعب</h2><div id="list"></div></section>
+<section class="card"><h2>3+4 - الحجز - المباراة 90 دقيقة: 40د + راحة 10د + 40د</h2>
+<label>اسم اللي يحجز <input id="name" placeholder="الاسم"></label>
+<label>عدد اللاعبين <input id="players" type="number" value="10" min="6" max="14"></label>
+<label>اليوم - الأسبوع يبدا من الاثنين <select id="day"><option>الاثنين</option><option>الثلاثاء</option><option>الاربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option><option>الاحد</option></select></label>
+<label>الوقت <select id="time"><option>08:00</option><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option><option>20:00</option><option>22:00</option></select></label>
+<div id="price">اختار ملعب باش تشوف السوم</div><div id="warn"></div>
+<button class="primary" onclick="book()">تأكيد الحجز</button><p id="confirm"></p></section>
+<section class="card"><h2>موقع الملعب - قوقل ماب 📍</h2><p>العنوان الكامل: <b id="addr">شارع الهادي شاكر، سوسة المدينة، سوسة</b></p><p>الولاية: <span id="govShow">سوسة</span> - المعتمدية: <span id="delShow">سوسة المدينة</span></p><a id="mapLink" href="https://www.google.com/maps/search/?api=1&query=Sousse" target="_blank" class="btn">افتح في قوقل ماب</a> <button onclick="copyAddr()">انسخ العنوان</button></section>
+<section class="card"><h2>مدير الملعب - تسجيل ملعب جديد</h2>
+<label>اسم الملعب <input id="mName" placeholder="اسم الملعب"></label>
+<label>الولاية <select id="mGov"></select></label><label>المعتمدية <select id="mDel"></select></label>
+<label>العدد الادنى للاعبين <input id="mMin" type="number" value="6"></label>
+<label>العدد الاقصى للاعبين <input id="mMax" type="number" value="14"></label>
+<label>سوم الفريق كامل لـ 90 د <input id="mPrice" type="number" value="90"></label>
+<label>عنوان مفصل (الحي والشارع فقط) <input id="mAddr" placeholder="شارع ... قرب ..."></label>
+<label>رابط قوقل ماب <input id="mMap" placeholder="الصق رابط قوقل ماب"></label>
+<div class="upload"><img src="upload-box.png" style="width:100%;border-radius:12px"><p>Cliquez pour parcourir - اضغط هنا باش تختار تصويرة الملعب</p><p class="muted">رفع التصاور ماهوش متوفر توا - اختار من التصاور الجاهزة تحت.</p></div>
+<div class="thumbs"><img src="stadium-covered.jpg" onclick="pickPhoto(this)" class="thumb"><img src="stadium-night.jpg" onclick="pickPhoto(this)" class="thumb"><img src="stadium-hay.jpg" onclick="pickPhoto(this)" class="thumb"></div>
+<button onclick="addStadium()">اضافة الملعب</button><p id="addMsg"></p></section>
+<section class="card"><h2>تقييم اللي يحجز ⭐</h2><p>تقييمك: <b>4.8 ⭐ - لاعب ثقة</b> | المدير يقيم اللاعب: نجوم + وصل في وقتو / خلص في وقتو / احترم الملعب</p><button onclick="ratePlayer()">قيم اللاعب (تجربة)</button><p id="rateMsg"></p></section>
+</main><footer><img src="logo.png" class="logo-lg"><p>Arena+ - تونس - 24 ولاية</p></footer><script src="script.js"></script></body></html>
